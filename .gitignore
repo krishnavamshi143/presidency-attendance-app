@@ -1,0 +1,11 @@
+# Ignore system & home directory files
+.*
+!.gitignore
+!.github
+!.env.example
+node-v20.18.0-linux-x64/
+projects/
+node_modules/
+dist/
+src-tauri/target/
+*.log

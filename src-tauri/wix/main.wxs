@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Product Id="*" 
+             Name="Presidency Attendance & Bunk Manager" 
+             Language="1033" 
+             Version="1.0.0" 
+             Manufacturer="Presidency University Student" 
+             UpgradeCode="{12345678-1234-1234-1234-123456789012}">
+        
+        <Package InstallerVersion="200" 
+                 Compressed="yes" 
+                 InstallScope="perMachine" 
+                 Description="Cross-platform attendance & bunk manager for Presidency University students" 
+                 Manufacturer="Presidency University Student" 
+                 Comments="Built with Tauri v2" />
+        
+        <MajorUpgrade DowngradeErrorMessage="A newer version of Presidency Attendance is already installed." />
+        
+        <MediaTemplate EmbedCab="yes" />
+        
+        <Feature Id="MainApplication" Title="Presidency Attendance & Bunk Manager" Level="1">
+            <ComponentGroupRef Id="PresidencyAttendance" />
+        </Feature>
+        
+        <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+        <UIRef Id="WixUI_InstallDir" />
+        
+        <Icon Id="icon.ico" SourceFile="$(var.ProjectDir)\icons\icon.ico" />
+        <Property Id="ARPPRODUCTICON" Value="icon.ico" />
+        
+        <WixVariable Id="WixUILicenseRtf" Value="$(var.ProjectDir)\LICENSE" />
+    </Product>
+    
+    <Fragment>
+        <Directory Id="TARGETDIR" Name="SourceDir">
+            <Directory Id="ProgramFilesFolder">
+                <Directory Id="INSTALLFOLDER" Name="Presidency Attendance" />
+            </Directory>
+            <Directory Id="ProgramMenuFolder">
+                <Directory Id="ApplicationProgramsFolder" Name="Presidency Attendance" />
+            </Directory>
+            <Directory Id="DesktopFolder" Name="Desktop" />
+        </Directory>
+    </Fragment>
+    
+    <Fragment>
+        <ComponentGroup Id="PresidencyAttendance" Directory="INSTALLFOLDER">
+            <ComponentRef Id="ApplicationFiles" />
+            <ComponentRef Id="StartMenuShortcut" />
+            <ComponentRef Id="DesktopShortcut" />
+        </ComponentGroup>
+    </Fragment>
+</Wix>

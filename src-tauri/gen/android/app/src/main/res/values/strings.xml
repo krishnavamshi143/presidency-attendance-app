@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Presidency Attendance & Bunk Manager</string>
+    <string name="default_web_client_id">com.presidency.attendance.bunkmanager</string>
+</resources>

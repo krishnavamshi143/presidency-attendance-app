@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Presidency Attendance & Bunk Manager",
+  "version": "1.0.0",
+  "identifier": "com.presidency.attendance.bunkmanager",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Presidency Attendance & Bunk Manager",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 1000,
+        "minHeight": 700,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true,
+        "decorations": true,
+        "transparent": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' data: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://presidencyuniversity.linways.com;"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "windows": {
+      "wix": {
+        "language": "en-US",
+        "template": "main.wxs",
+        "fragmentPaths": ["wix/fragments"],
+        "componentGroupRefs": ["PresidencyAttendance"],
+        "upgradeCode": "{12345678-1234-1234-1234-123456789012}"
+      }
+    },
+    "android": {}
+  },
+  "plugins": {
+    "fs": {
+      "scope": {
+        "allowedPaths": [
+          "$APPDATA/presidency-attendance/*",
+          "$HOME/.local/share/presidency-attendance/*"
+        ]
+      }
+    },
+    "store": {
+      "scope": {
+        "allowedPaths": [
+          "$APPDATA/presidency-attendance/*",
+          "$HOME/.local/share/presidency-attendance/*"
+        ]
+      }
+    }
+  }
+}
