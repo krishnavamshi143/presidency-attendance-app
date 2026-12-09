@@ -50,7 +50,7 @@ jobs:
 
       - name: Install frontend dependencies & build
         run: |
-          pnpm install
+          pnpm install --ignore-workspace
           pnpm build
 
       - name: Initialize Android project if missing & build APK
