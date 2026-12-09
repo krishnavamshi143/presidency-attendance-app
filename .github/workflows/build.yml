@@ -33,13 +33,22 @@ jobs:
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
 
-      - name: Setup Android SDK & NDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android NDK & build tools
+      - name: Configure Android SDK & install NDK/platform
         run: |
-          sdkmanager --install "ndk;26.3.11579264" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
-          echo "NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264" >> $GITHUB_ENV
+          ANDROID_SDK_ROOT="/usr/local/lib/android/sdk"
+          CMDLINE_BIN="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin"
+          if [ ! -x "$CMDLINE_BIN/sdkmanager" ]; then
+            CMDLINE_BIN=$(find "$ANDROID_SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1 | xargs dirname)
+          fi
+          yes | "$CMDLINE_BIN/sdkmanager" --sdk_root="$ANDROID_SDK_ROOT" --licenses >/dev/null
+          "$CMDLINE_BIN/sdkmanager" --sdk_root="$ANDROID_SDK_ROOT" "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264"
+
+          NDK_DIR="$ANDROID_SDK_ROOT/ndk/26.3.11579264"
+          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          echo "NDK_HOME=$NDK_DIR" >> $GITHUB_ENV
+          echo "ANDROID_NDK_HOME=$NDK_DIR" >> $GITHUB_ENV
+          echo "PATH=$CMDLINE_BIN:$ANDROID_SDK_ROOT/platform-tools:$PATH" >> $GITHUB_ENV
 
       - name: Install frontend dependencies & build
         run: |
@@ -51,10 +60,11 @@ jobs:
           if [ ! -d "src-tauri/gen/android" ]; then
             pnpm tauri android init
           fi
-          pnpm tauri android build --apk
+          pnpm tauri android build --apk --debug
 
       - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: presidency-attendance-apk
           path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
